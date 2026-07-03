@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFit - Premium BMI & Health Analyzer</title>
+    <meta name="description" content="คำนวณค่าดัชนีมวลกาย (BMI) ประเมินเปอร์เซ็นต์ไขมันในร่างกาย อัตราการเผาผลาญพลังงาน (BMR/TDEE) และบันทึกประวัติติดตามสุขภาพอย่างแม่นยำด้วยการออกแบบที่สวยงามพรีเมียม">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-gradient-glow"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="heart-pulse-icon"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-3 2 6 1.5-3h6.28"/></svg>
+                </div>
+                <h1>Aura<span>Fit</span></h1>
+            </div>
+            <p class="subtitle">ระบบวิเคราะห์ดัชนีสุขภาพและการเผาผลาญระดับพรีเมียม</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Left Side: Inputs Form -->
+            <section class="card glass-card input-section">
+                <h2 class="section-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1h-3a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h3Z"/><path d="M4 20a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H1a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3Z"/><path d="M12 20a1 1 0 0 0 1-1V12a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h3Z"/></svg>
+                    ข้อมูลสุขภาพของคุณ
+                </h2>
+                
+                <form id="bmi-form" onsubmit="event.preventDefault();">
+                    <!-- Unit Selector Toggle -->
+                    <div class="input-group">
+                        <label class="input-label">ระบบหน่วยวัด (Unit System)</label>
+                        <div class="toggle-container">
+                            <input type="radio" id="unit-metric" name="unit-system" value="metric" checked>
+                            <label for="unit-metric" class="toggle-label">เมตริก (cm / kg)</label>
+                            
+                            <input type="radio" id="unit-imperial" name="unit-system" value="imperial">
+                            <label for="unit-imperial" class="toggle-label">อิมพีเรียล (ft-in / lbs)</label>
+                            
+                            <div class="toggle-slider"></div>
+                        </div>
+                    </div>
+
+                    <!-- Gender Selection -->
+                    <div class="input-group">
+                        <label class="input-label">เพศ (Gender)</label>
+                        <div class="gender-selector">
+                            <input type="radio" id="gender-male" name="gender" value="male" checked>
+                            <label for="gender-male" class="gender-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="gender-icon male"><circle cx="10" cy="14" r="5"/><path d="m19 5-5.4 5.4"/><path d="M14 5h5v5"/></svg>
+                                <span>ชาย (Male)</span>
+                            </label>
+                            
+                            <input type="radio" id="gender-female" name="gender" value="female">
+                            <label for="gender-female" class="gender-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="gender-icon female"><circle cx="12" cy="9" r="4"/><path d="M12 13v7"/><path d="M9 16h6"/></svg>
+                                <span>หญิง (Female)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Height Input Container -->
+                    <div class="input-group" id="height-input-container">
+                        <div class="label-row">
+                            <label for="height-slider" class="input-label">ส่วนสูง (Height)</label>
+                            <span class="value-display" id="height-value-text">170 cm</span>
+                        </div>
+                        
+                        <!-- Metric Height Inputs -->
+                        <div class="slider-with-number-group metric-only">
+                            <input type="range" id="height-slider" min="100" max="220" value="170" class="range-slider">
+                            <input type="number" id="height-number" min="100" max="220" value="170" class="number-input">
+                        </div>
+
+                        <!-- Imperial Height Inputs (Feet and Inches) -->
+                        <div class="imperial-only imperial-height-inputs" style="display: none;">
+                            <div class="number-input-pair">
+                                <div class="sub-input">
+                                    <input type="number" id="height-ft" min="3" max="8" value="5" class="number-input">
+                                    <span class="input-unit-label">ft</span>
+                                </div>
+                                <div class="sub-input">
+                                    <input type="number" id="height-in" min="0" max="11" value="7" class="number-input">
+                                    <span class="input-unit-label">in</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weight Input Container -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="weight-slider" class="input-label">น้ำหนัก (Weight)</label>
+                            <span class="value-display" id="weight-value-text">65 kg</span>
+                        </div>
+                        
+                        <div class="slider-with-number-group">
+                            <input type="range" id="weight-slider" min="30" max="180" value="65" step="0.5" class="range-slider">
+                            <input type="number" id="weight-number" min="10" max="400" value="65" step="0.1" class="number-input">
+                        </div>
+                    </div>
+
+                    <!-- Age Input -->
+                    <div class="input-group">
+                        <div class="label-row">
+                            <label for="age-slider" class="input-label">อายุ (Age)</label>
+                            <span class="value-display" id="age-value-text">25 ปี</span>
+                        </div>
+                        <div class="slider-with-number-group">
+                            <input type="range" id="age-slider" min="15" max="90" value="25" class="range-slider">
+                            <input type="number" id="age-number" min="1" max="120" value="25" class="number-input">
+                        </div>
+                    </div>
+
+                    <!-- Activity Level Selector for BMR/TDEE -->
+                    <div class="input-group">
+                        <label for="activity-level" class="input-label">กิจกรรมประจำวัน (Activity Level)</label>
+                        <div class="select-wrapper">
+                            <select id="activity-level" class="select-input">
+                                <option value="sedentary">ออกกำลังกายน้อยมาก หรือทำงานนั่งโต๊ะ</option>
+                                <option value="light" selected>ออกกำลังกายเบาๆ 1-3 วัน/สัปดาห์</option>
+                                <option value="moderate">ออกกำลังกายปานกลาง 3-5 วัน/สัปดาห์</option>
+                                <option value="active">ออกกำลังกายหนัก 6-7 วัน/สัปดาห์</option>
+                                <option value="extreme">ออกกำลังกายหนักมาก/เป็นนักกีฬา</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="actions-row">
+                        <button type="button" id="btn-save" class="btn btn-secondary flex-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            บันทึกข้อมูล
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Side: Results Showcase -->
+            <div class="results-column">
+                <!-- BMI Radial Gauge Card -->
+                <section class="card glass-card bmi-result-card">
+                    <h2 class="section-title text-center">ผลลัพธ์การประเมิน</h2>
+                    
+                    <div class="bmi-showcase-container">
+                        <!-- Gauge Area -->
+                        <div class="gauge-wrapper">
+                            <svg class="gauge-svg" viewBox="0 0 200 120">
+                                <!-- Base Gauge Background Path -->
+                                <path class="gauge-bg" d="M20 110 A 80 80 0 0 1 180 110" fill="none" stroke="#252438" stroke-width="16" stroke-linecap="round"/>
+                                <!-- Interactive Colored Gradient Path -->
+                                <path class="gauge-fill" id="gauge-fill-arc" d="M20 110 A 80 80 0 0 1 180 110" fill="none" stroke="url(#gauge-gradient)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+                                
+                                <!-- Needle -->
+                                <g id="gauge-needle" transform="translate(100, 110) rotate(-90)">
+                                    <polygon points="-4,0 0,-92 4,0" fill="#ffffff" filter="drop-shadow(0px 2px 4px rgba(0,0,0,0.5))"/>
+                                    <circle cx="0" cy="0" r="10" fill="#a855f7" stroke="#ffffff" stroke-width="3"/>
+                                </g>
+
+                                <!-- SVG Gradients Definition -->
+                                <defs>
+                                    <linearGradient id="gauge-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#3b82f6"/> <!-- Blue: Underweight -->
+                                        <stop offset="35%" stop-color="#10b981"/> <!-- Green: Normal -->
+                                        <stop offset="70%" stop-color="#f59e0b"/> <!-- Orange: Overweight -->
+                                        <stop offset="100%" stop-color="#ef4444"/> <!-- Red: Obese -->
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            
+                            <!-- Inside Circular Stats -->
+                            <div class="gauge-stats-overlay">
+                                <span class="bmi-value" id="bmi-value-display">0.0</span>
+                                <span class="bmi-category-badge" id="bmi-badge">ปกติ (Normal)</span>
+                            </div>
+                        </div>
+
+                        <!-- Info Description Text -->
+                        <div class="bmi-description" id="bmi-description-text">
+                            กรอกข้อมูลสุขภาพเพื่อเริ่มต้นคำนวณและประเมินค่าดัชนีมวลกายของคุณ
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health Cards Grid -->
+                <div class="health-metrics-grid">
+                    <!-- Card 1: Weight Targets -->
+                    <div class="card glass-card metric-item-card">
+                        <div class="card-icon-header purple-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+                            <h3>เป้าหมายน้ำหนักที่ดี</h3>
+                        </div>
+                        <div class="metric-value-container">
+                            <div class="large-value" id="healthy-weight-range">-</div>
+                            <div class="sub-label" id="ideal-weight-label">น้ำหนักตามเกณฑ์มาตรฐาน (BMI 18.5 - 22.9)</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Body Fat Estimate -->
+                    <div class="card glass-card metric-item-card">
+                        <div class="card-icon-header cyan-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12s4.48 10 10 10 10-4.48 10-10z"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                            <h3>ประมาณไขมันในร่างกาย</h3>
+                        </div>
+                        <div class="metric-value-container">
+                            <div class="large-value" id="body-fat-percent">-</div>
+                            <div class="sub-label" id="body-fat-category">ประเมินจากสูตรดัชนีสัมพันธ์กับเพศและอายุ</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: BMR / Metabolism -->
+                    <div class="card glass-card metric-item-card">
+                        <div class="card-icon-header emerald-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                            <h3>พลังงานพื้นฐาน (BMR)</h3>
+                        </div>
+                        <div class="metric-value-container">
+                            <div class="large-value" id="bmr-value">-</div>
+                            <div class="sub-label">กิโลแคลอรีต่อวัน (พลังงานขณะพัก)</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Daily Energy (TDEE) -->
+                    <div class="card glass-card metric-item-card">
+                        <div class="card-icon-header rose-theme">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m7 19 5 3 5-3"/><circle cx="12" cy="12" r="3"/></svg>
+                            <h3>พลังงานที่ต้องการ (TDEE)</h3>
+                        </div>
+                        <div class="metric-value-container">
+                            <div class="large-value" id="tdee-value">-</div>
+                            <div class="sub-label">กิโลแคลอรีต่อวัน (รวมกิจกรรมแล้ว)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Stats & Tracking Section -->
+        <section class="card glass-card history-section">
+            <h2 class="section-title">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                ประวัติติดตามและแนวโน้มสุขภาพ
+            </h2>
+            
+            <div class="history-grid">
+                <!-- Trend Chart container -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h4>แนวโน้มการเปลี่ยนแปลงดัชนี BMI</h4>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="color-dot bmi-dot"></span>ค่า BMI</span>
+                            <span class="legend-item"><span class="color-dot weight-dot"></span>น้ำหนัก (kg)</span>
+                        </div>
+                    </div>
+                    
+                    <!-- SVG Interactive Chart -->
+                    <div class="svg-chart-wrapper" id="chart-wrapper">
+                        <!-- Chart SVG generated dynamically by app.js -->
+                        <div class="no-data-chart" id="chart-placeholder">
+                            <span>กรุณาบันทึกข้อมูลเพื่อแสดงกราฟประวัติ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Log Table -->
+                <div class="history-log-container">
+                    <h4>ข้อมูลบันทึกย้อนหลัง</h4>
+                    <div class="table-scroll">
+                        <table class="history-table" id="history-table">
+                            <thead>
+                                <tr>
+                                    <th>วันที่</th>
+                                    <th>น้ำหนัก</th>
+                                    <th>BMI</th>
+                                    <th>ไขมัน (%)</th>
+                                    <th class="actions-col">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-list">
+                                <!-- JS rendering will fill this -->
+                                <tr>
+                                    <td colspan="5" class="empty-row-msg">ไม่มีประวัติการบันทึกข้อมูล</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>© 2026 AuraFit Core Health. All rights reserved. ออกแบบสำหรับดูแลสุขภาพแบบองค์รวม</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>
